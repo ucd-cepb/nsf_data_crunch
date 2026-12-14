@@ -1,0 +1,91 @@
+fiscal_year,directorate_code,directorate,proposals_evaluated,new_awards_funded
+2017,BIO,Biological Sciences,5010,1147
+2018,BIO,Biological Sciences,4767,1192
+2019,BIO,Biological Sciences,3114,1050
+2020,BIO,Biological Sciences,3785,1371
+2021,BIO,Biological Sciences,3965,1180
+2022,BIO,Biological Sciences,4237,1133
+2023,BIO,Biological Sciences,4207,1013
+2024,BIO,Biological Sciences,4257,942
+2025,BIO,Biological Sciences,4677,717
+2026,BIO,Biological Sciences,3122,543
+2017,CISE,Computer & Information Science & Engineering,8720,1816
+2018,CISE,Computer & Information Science & Engineering,9076,2048
+2019,CISE,Computer & Information Science & Engineering,8594,1987
+2020,CISE,Computer & Information Science & Engineering,7937,1977
+2021,CISE,Computer & Information Science & Engineering,7238,1730
+2022,CISE,Computer & Information Science & Engineering,6452,1766
+2023,CISE,Computer & Information Science & Engineering,6361,1807
+2024,CISE,Computer & Information Science & Engineering,6500,1568
+2025,CISE,Computer & Information Science & Engineering,7631,1286
+2026,CISE,Computer & Information Science & Engineering,7835,989
+2017,ENG,Engineering,9527,1688
+2018,ENG,Engineering,10018,1797
+2019,ENG,Engineering,6118,1622
+2020,ENG,Engineering,6343,1618
+2021,ENG,Engineering,7255,1465
+2022,ENG,Engineering,6492,1583
+2023,ENG,Engineering,6007,1504
+2024,ENG,Engineering,6101,1456
+2025,ENG,Engineering,6621,1319
+2026,ENG,Engineering,5927,972
+2017,GEO,Geosciences,4790,1517
+2018,GEO,Geosciences,3763,1396
+2019,GEO,Geosciences,4071,1506
+2020,GEO,Geosciences,3678,1509
+2021,GEO,Geosciences,3589,1560
+2022,GEO,Geosciences,3187,1258
+2023,GEO,Geosciences,2821,1178
+2024,GEO,Geosciences,3132,1134
+2025,GEO,Geosciences,3697,814
+2026,GEO,Geosciences,3817,600
+2017,MPS,Mathematical and Physical Sciences,8846,2332
+2018,MPS,Mathematical and Physical Sciences,8801,2591
+2019,MPS,Mathematical and Physical Sciences,8042,2412
+2020,MPS,Mathematical and Physical Sciences,8618,2558
+2021,MPS,Mathematical and Physical Sciences,8120,2428
+2022,MPS,Mathematical and Physical Sciences,7191,2415
+2023,MPS,Mathematical and Physical Sciences,7578,2476
+2024,MPS,Mathematical and Physical Sciences,7828,2301
+2025,MPS,Mathematical and Physical Sciences,8507,2019
+2026,MPS,Mathematical and Physical Sciences,7979,1559
+2017,OD,Office of the Director,420,253
+2018,OD,Office of the Director,461,136
+2019,OD,Office of the Director,573,104
+2020,OD,Office of the Director,779,212
+2021,OD,Office of the Director,656,271
+2022,OD,Office of the Director,721,257
+2023,OD,Office of the Director,960,323
+2024,OD,Office of the Director,1076,386
+2025,OD,Office of the Director,1073,297
+2026,OD,Office of the Director,817,235
+2017,EDU,STEM Education,4295,900
+2018,EDU,STEM Education,4161,893
+2019,EDU,STEM Education,3780,841
+2020,EDU,STEM Education,4337,996
+2021,EDU,STEM Education,4557,927
+2022,EDU,STEM Education,3991,960
+2023,EDU,STEM Education,3675,1002
+2024,EDU,STEM Education,4386,1072
+2025,EDU,STEM Education,4892,620
+2026,EDU,STEM Education,3235,522
+2017,SBE,"Social, Behavioral, and Economic Sciences",4310,1031
+2018,SBE,"Social, Behavioral, and Economic Sciences",4132,945
+2019,SBE,"Social, Behavioral, and Economic Sciences",3739,877
+2020,SBE,"Social, Behavioral, and Economic Sciences",4249,1078
+2021,SBE,"Social, Behavioral, and Economic Sciences",3957,919
+2022,SBE,"Social, Behavioral, and Economic Sciences",3502,770
+2023,SBE,"Social, Behavioral, and Economic Sciences",3305,756
+2024,SBE,"Social, Behavioral, and Economic Sciences",3170,706
+2025,SBE,"Social, Behavioral, and Economic Sciences",3242,456
+2026,SBE,"Social, Behavioral, and Economic Sciences",1767,77
+2017,TIP,"Technology, Innovation, and Partnerships",3503,769
+2018,TIP,"Technology, Innovation, and Partnerships",3144,707
+2019,TIP,"Technology, Innovation, and Partnerships",2989,841
+2020,TIP,"Technology, Innovation, and Partnerships",2998,850
+2021,TIP,"Technology, Innovation, and Partnerships",4276,866
+2022,TIP,"Technology, Innovation, and Partnerships",3359,822
+2023,TIP,"Technology, Innovation, and Partnerships",3415,990
+2024,TIP,"Technology, Innovation, and Partnerships",3984,1008
+2025,TIP,"Technology, Innovation, and Partnerships",3151,808
+2026,TIP,"Technology, Innovation, and Partnerships",2646,570

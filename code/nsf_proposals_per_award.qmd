@@ -1,0 +1,123 @@
+---
+title: "NSF proposals per funded award, by directorate"
+subtitle: "based on NSF by the Numbers data (https://www.nsf.gov/about/nsf-by-the-numbers), FY2017–2026"
+date: 2026-12-14
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    geometry: margin=1in
+    fontsize: 11pt
+    colorlinks: true
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{booktabs}
+knitr:
+  opts_chunk:
+    dev: cairo_pdf
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)
+
+d <- read_csv("../data/nsf_directorate_proposals_awards_FY2017_2026.csv", show_col_types = FALSE)
+
+# NSF-wide totals by year (sum of the nine directorates)
+tot <- d |>
+  group_by(fiscal_year) |>
+  summarise(proposals = sum(proposals_evaluated), awards = sum(new_awards_funded)) |>
+  mutate(rate = 100 * awards / proposals, ppa = proposals / awards)
+
+# Check against NSF's published totals
+stopifnot(
+  with(tot[tot$fiscal_year == 2017, ], proposals == 49421 && awards == 11453),
+  with(tot[tot$fiscal_year == 2026, ], proposals == 37145 && awards == 6067)
+)
+
+base   <- filter(tot, between(fiscal_year, 2017, 2024))
+base_p <- sum(base$proposals); base_a <- sum(base$awards)
+nsf_base <- base_p / base_a
+t25 <- filter(tot, fiscal_year == 2025); t26 <- filter(tot, fiscal_year == 2026)
+
+# SBE funding rates (%): FY2017–2024 pooled, FY2025, FY2026
+sbe <- filter(d, directorate_code == "SBE")
+sbe_rate <- function(yrs) with(filter(sbe, fiscal_year %in% yrs),
+                               100 * sum(new_awards_funded) / sum(proposals_evaluated))
+
+# Exact ratios: proposals / awards; 2017–2024 pooled
+ex <- d |>
+  group_by(directorate_code, directorate) |>
+  summarise(
+    y17_24 = sum(proposals_evaluated[between(fiscal_year, 2017, 2024)]) /
+                  sum(new_awards_funded[between(fiscal_year, 2017, 2024)]),
+    y25 = proposals_evaluated[fiscal_year == 2025] / new_awards_funded[fiscal_year == 2025],
+    y26 = proposals_evaluated[fiscal_year == 2026] / new_awards_funded[fiscal_year == 2026],
+    rate_2026   = 100 * new_awards_funded[fiscal_year == 2026] / proposals_evaluated[fiscal_year == 2026],
+    awards_2026 = new_awards_funded[fiscal_year == 2026],
+    .groups = "drop"
+  ) |>
+  arrange(desc(y26))
+
+top <- ex[1, ]
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+dir_levels <- ex$directorate
+```
+
+## Summary
+
+The NSF-wide funding rate fell from `r f1(100 * base_a / base_p)`% (FY2017–2024) to `r f1(t25$rate)`% in FY2025 and `r f1(t26$rate)`% in FY2026. But within the Directorate of Social, Behavioral and Economic Sciences (SBE) (i.e., typical home for us social scientists in the college) the funding rate fell from `r f1(sbe_rate(2017:2024))`% (FY2017–2024) to `r f1(sbe_rate(2025))`% in FY2025 and `r f1(sbe_rate(2026))`% in FY2026.
+
+*Proposals per funded award* = proposals evaluated ÷ new awards funded, the inverse of the funding rate.
+
+## Proposals per funded award, by directorate
+
+```{r}
+#| label: tbl-ppa
+#| tbl-cap: "Proposals per funded award by NSF directorate. FY2017–2024 pools all eight years (total proposals ÷ total awards). Sorted by FY2026."
+ex |>
+  select(directorate, y17_24, y25, y26, rate_2026) |>
+  kable(digits = 1, booktabs = TRUE,
+        col.names = c("Directorate", "2017\u20132024", "2025", "2026", "2026 funding rate (%)"))
+```
+
+```{r}
+#| label: fig-heatmap
+#| fig-cap: "Proposals per funded award, shaded relative to NSF's FY2017–2024 rate (log scale)."
+#| fig-width: 7
+#| fig-height: 4.4
+lim <- log(6)
+heat <- ex |>
+  select(directorate, y17_24, y25, y26) |>
+  pivot_longer(-directorate, names_to = "period", values_to = "ppa") |>
+  mutate(
+    period = factor(period, levels = c("y17_24", "y25", "y26"),
+                    labels = c("2017\u20132024", "2025", "2026")),
+    rel = pmax(pmin(log(ppa / nsf_base), lim), -lim),
+    directorate = factor(directorate, levels = rev(dir_levels)),
+    txt = ifelse(abs(rel) / lim > 0.65, "white", "black")
+  )
+ggplot(heat, aes(period, directorate, fill = rel)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  geom_text(aes(label = f1(ppa), colour = txt), size = 3.6) +
+  scale_colour_identity() +
+  scale_fill_distiller(palette = "RdBu", limits = c(-lim, lim), guide = "none") +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank())
+```
+
+## Data and method
+
+- **Source:** NSF by the Numbers (<https://www.nsf.gov/about/nsf-by-the-numbers>), Trends view, filtered by managing directorate. Proposals evaluated and new awards funded were read from the dashboard's full-screen trend charts on December 14, 2026, and saved in `nsf_directorate_proposals_awards_FY2017_2026.csv`.
+- **Scope:** these are all competitively reviewed proposals and new awards, including grants, cooperative agreements, fellowships and conferences. NSF by the Numbers has no filter for proposal type.
