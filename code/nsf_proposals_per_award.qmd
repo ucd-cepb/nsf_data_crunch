@@ -13,9 +13,8 @@ format:
     include-in-header:
       text: |
         \usepackage{booktabs}
-knitr:
-  opts_chunk:
-    dev: cairo_pdf
+  gfm:
+    output-file: README.md
 execute:
   echo: false
   warning: false
@@ -29,6 +28,7 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(knitr)
+opts_chunk$set(dev = if (is_latex_output()) "cairo_pdf" else "png", dpi = 200)
 
 d <- read_csv("../data/nsf_directorate_proposals_awards_FY2017_2026.csv", show_col_types = FALSE)
 
